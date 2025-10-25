@@ -1,0 +1,17 @@
+# Example remote backend configuration using Azure Storage
+# Rename this file to backend.tf and update the values to enable remote state.
+
+terraform {
+  backend "azurerm" {
+    resource_group_name  = "rg-tfstate"
+    storage_account_name = "sttfstate123456"   # must be globally unique
+    container_name       = "tfstate"
+    key                  = "azure-pipeline-terraform.tfstate"
+    # subscription_id     = "00000000-0000-0000-0000-000000000000" # optional
+  }
+}
+
+# To create the backend storage account and container quickly with Azure CLI:
+# az group create -n rg-tfstate -l eastus
+# az storage account create -g rg-tfstate -n sttfstate123456 -l eastus --sku Standard_LRS --kind StorageV2
+# az storage container create --account-name sttfstate123456 --name tfstate --auth-mode login
